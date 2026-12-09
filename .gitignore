@@ -3,6 +3,7 @@
 .env
 .env.backup
 .env.production
+/.agents
 /.cargo/config.local.toml
 /.codex
 /.cursor/
@@ -12,6 +13,7 @@
 /.vscode
 /.zed
 /bootstrap/ssr
+/graphify-out
 /node_modules
 /public/build
 /public/hot

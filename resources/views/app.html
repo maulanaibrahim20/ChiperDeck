@@ -1,16 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon/cipherdeck-favicon-32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon/cipherdeck-favicon-16.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/favicon/cipherdeck-apple-touch-180.png">
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">
+        <link
+            rel="stylesheet"
+            href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700|silkscreen:400,700"
+        >
 
         {{ vite_react_refresh() }}
         {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
         {{ inertia_head }}
     </head>
-    <body class="antialiased">
+    <body class="min-h-screen bg-canvas font-sans text-text-primary antialiased selection:bg-brand/30 selection:text-white">
         {{ inertia }}
     </body>
 </html>

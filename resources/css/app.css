@@ -1,14 +1,187 @@
 @import 'tailwindcss';
 
-@source '../js';
+@source '../js/**/*.{ts,tsx}';
 
 @source not '../../src';
 @source not '../../storage';
 @source not '../../target';
 
+@font-face {
+    font-family: 'Silkscreen';
+    src: url('/fonts/Silkscreen-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Silkscreen';
+    src: url('/fonts/Silkscreen-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-pixel: 'Silkscreen', ui-monospace, SFMono-Regular, monospace;
+
+    /* Backgrounds & Surfaces */
+    --color-canvas: #0a0812;
+    --color-surface: #13101f;
+    --color-elevated: #1b162e;
+
+    /* Brand & Accents (WCAG AA calibrated against #0A0812 / #13101F / #FFFFFF) */
+    --color-brand: #8466ff;
+    --color-brand-glow: #9333ea;
+    --color-brand-light: #9b7bff;
+    --color-brand-cta: #704ce8;
+    --color-brand-cta-mid: #6642e5;
+    --color-brand-cta-end: #7e22ce;
+    --color-brand-soft: #b9a4ff;
+
+    /* Borders & Dividers */
+    --color-border-subtle: #252038;
+    --color-border-elevated: #2e2847;
+
+    /* Typography & Neutrals */
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #a39eb8;
+    --color-text-mono: #8a849e;
+    --color-text-muted: #86809e;
+}
+
+:root {
+    color-scheme: dark;
+
+    /* CipherDeck Motion Tokens */
+    --ease-vault-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-vault-snap: cubic-bezier(0.2, 0, 0, 1);
+    --ease-vault-exit: cubic-bezier(0.4, 0, 1, 1);
+
+    --dur-micro: 120ms;
+    --dur-state: 180ms;
+    --dur-overlay: 220ms;
+    --dur-focal: 380ms;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+}
+
+@property --beam-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes beam-spin {
+    to {
+        --beam-angle: 360deg;
+    }
+}
+
+.border-beam {
+    position: relative;
+}
+
+.border-beam::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+        from var(--beam-angle),
+        transparent 0deg,
+        transparent 255deg,
+        rgba(155, 123, 255, 0.35) 295deg,
+        rgba(124, 92, 255, 0.95) 332deg,
+        rgba(220, 200, 255, 1) 352deg,
+        transparent 360deg
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: beam-spin 5.5s linear infinite;
+}
+
+@keyframes vault-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -10px, 0);
+    }
+}
+
+@keyframes vault-aura {
+    0%,
+    100% {
+        opacity: 0.72;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes vault-enter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes vault-totp-bar {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+.animate-vault-float {
+    animation: vault-float 6.5s ease-in-out infinite;
+}
+
+.animate-vault-aura {
+    animation: vault-aura 5.5s ease-in-out infinite;
+}
+
+.animate-vault-enter {
+    animation: vault-enter var(--dur-focal) var(--ease-vault-out) both;
+}
+
+.animate-vault-totp {
+    transform-origin: left center;
+    animation: vault-totp-bar 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
